@@ -34,9 +34,9 @@ y_test = y.iloc[split_row:]
 # Initialize the Regressor
 model = xgb.XGBClassifier(
     objective='binary:logistic',
-    n_estimators=100,
-    learning_rate=0.1,
-    max_depth=5,
+    n_estimators=100, # Started at 100
+    learning_rate=0.1, # Started at 0.1
+    max_depth=5, # Started at 5
     eval_metric='logloss'
 )
 
@@ -48,6 +48,8 @@ calibrated_model.fit(X_train, y_train)
 predictions = calibrated_model.predict_proba(X_test)[:, 1]
 
 prob_true, prob_pred = calibration_curve(y_test, predictions, n_bins=10)
+
+print(prob_true, prob_pred)
 
 plt.plot([0, 1], [0, 1], linestyle='--', label='Perfect Calibration')
 plt.plot(prob_pred, prob_true, marker='.', label='Your XGBoost Model')
