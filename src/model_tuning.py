@@ -65,9 +65,9 @@ tuning = [0, 0, 0]
 benchmark = float('-inf')
 count = 0
 
-for est in range(100, 150):
-    for lr in np.arange(0.1, 0.6, 0.1):
-        for md in range(1, 10):
+for est in range(100, 200):
+    for lr in np.arange(0.1, 0.9, 0.1):
+        for md in range(1, 15):
             count += 1
             s = modelF(est, lr, md)
 

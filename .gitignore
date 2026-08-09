@@ -3,3 +3,4 @@
 f1_data.csv
 .DS_Store
 src/generate_data_old.py
+model.joblib
